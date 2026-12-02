@@ -1,3 +1,5 @@
 const root=document.documentElement;const btn=document.getElementById('theme');let saved=null;try{saved=localStorage.getItem('theme');}catch(e){}
 apply(saved?saved==='dark':matchMedia('(prefers-color-scheme: dark)').matches);function apply(d){root.dataset.theme=d?'dark':'light';btn.textContent=d?'☀️':'🌙';}
-btn.addEventListener('click',()=>{const d=root.dataset.theme!=='dark';apply(d);try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}});
+btn.addEventListener('click',()=>{const d=root.dataset.theme!=='dark';apply(d);try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}});const mailBtn=document.getElementById('copy-mail');const toast=document.getElementById('toast');let toastTimer;function show(msg){toast.textContent=msg;toast.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('on'),2000);}
+mailBtn.addEventListener('click',async()=>{const email='najmulsprofile@gmail.com';try{await navigator.clipboard.writeText(email);show('Email copied');}catch(e){const t=document.createElement('textarea');t.value=email;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy');}catch(err){}
+t.remove();show(ok?'Email copied':email);}});
